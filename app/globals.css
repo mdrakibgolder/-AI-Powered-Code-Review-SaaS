@@ -1,0 +1,53 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 32 53% 96%;
+  --foreground: 205 46% 14%;
+  --card: 38 45% 98%;
+  --card-foreground: 208 42% 12%;
+  --primary: 200 88% 36%;
+  --primary-foreground: 40 66% 97%;
+  --muted: 35 45% 90%;
+  --muted-foreground: 206 25% 38%;
+  --accent: 18 84% 54%;
+  --accent-foreground: 43 90% 96%;
+  --border: 36 34% 78%;
+}
+
+* {
+  @apply border-border;
+}
+
+body {
+  @apply min-h-screen bg-background text-foreground antialiased;
+  background-image:
+    radial-gradient(circle at 10% -10%, rgba(255, 128, 66, 0.35), transparent 32%),
+    radial-gradient(circle at 90% 10%, rgba(20, 160, 200, 0.25), transparent 35%),
+    linear-gradient(180deg, rgba(255, 253, 247, 0.95), rgba(251, 246, 236, 0.92));
+}
+
+.grid-noise {
+  background-image: radial-gradient(circle at 1px 1px, rgba(0, 35, 51, 0.08) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+.section-glass {
+  @apply rounded-3xl border border-border/60 bg-card/70 backdrop-blur-xl;
+}
+
+@keyframes float-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.reveal {
+  animation: float-up 700ms ease-out both;
+}
