@@ -16,35 +16,59 @@ A GitHub-integrated SaaS platform that automatically reviews pull requests using
 ## Quick start
 
 1. Install dependencies:
-   - `npm install`
+   - npm install
 2. Start local data services:
-   - `docker compose up -d`
+   - docker compose up -d postgres redis
 3. Configure environment:
-   - `copy .env.example .env`
+   - copy .env.example .env
 4. Generate Prisma client + migrate:
-   - `npx prisma generate`
-   - `npx prisma migrate dev --name init`
+   - npx prisma generate
+   - npx prisma migrate dev --name init
 5. Seed demo workspace:
-   - `npx tsx scripts/seed.ts`
+   - npm run seed
 6. Run app + worker in separate terminals:
-   - `npm run dev`
-   - `npm run worker`
+   - npm run dev
+   - npm run worker
 
-Open `http://localhost:3000` and visit `/dashboard`.
+Open http://localhost:3000 and visit /dashboard.
+
+## Full Docker run
+
+Run the complete stack (Postgres + Redis + Next.js app + worker) in containers:
+
+1. Create env file:
+   - copy .env.example .env
+2. Build and start everything:
+   - npm run docker:up
+3. Open app:
+   - http://localhost:3000
+4. Stop stack:
+   - npm run docker:down
+
+Useful Docker command:
+
+- npm run docker:logs
+
+Notes:
+
+- docker-compose sets container-safe values for DATABASE_URL and REDIS_URL automatically.
+- Keep your integration secrets in .env. Services read them via env_file.
+- The app runs Prisma db push on startup to initialize schema.
+- The worker starts only the queue processor and assumes schema is ready.
 
 ## Environment variables
 
-See `.env.example` for all required variables.
+See .env.example for all required variables.
 
 Required integration groups:
 
-- GitHub OAuth: `GITHUB_ID`, `GITHUB_SECRET`
-- GitHub App webhook security: `GITHUB_WEBHOOK_SECRET`
-- LLM provider: `OPENAI_API_KEY` and/or `ANTHROPIC_API_KEY`
-- Queue: `REDIS_URL`
-- Database: `DATABASE_URL`
-- Auth: `NEXTAUTH_URL`, `NEXTAUTH_SECRET`
-- Billing: `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `STRIPE_PRICE_PRO_MONTHLY`
+- GitHub OAuth: GITHUB_ID, GITHUB_SECRET
+- GitHub App webhook security: GITHUB_WEBHOOK_SECRET
+- LLM provider: OPENAI_API_KEY and/or ANTHROPIC_API_KEY
+- Queue: REDIS_URL
+- Database: DATABASE_URL
+- Auth: NEXTAUTH_URL, NEXTAUTH_SECRET
+- Billing: STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET, STRIPE_PRICE_PRO_MONTHLY
 
 ## Core flow
 
@@ -57,11 +81,11 @@ Required integration groups:
 
 ## Main paths
 
-- `app/api/webhooks/github/route.ts`: GitHub webhook ingestion and queue enqueue
-- `lib/jobs/process-review.ts`: end-to-end review pipeline
-- `app/api/events/route.ts`: real-time event stream
-- `app/(app)/dashboard/page.tsx`: live dashboard UI
-- `prisma/schema.prisma`: multi-tenant data model
+- app/api/webhooks/github/route.ts: GitHub webhook ingestion and queue enqueue
+- lib/jobs/process-review.ts: end-to-end review pipeline
+- app/api/events/route.ts: real-time event stream
+- app/(app)/dashboard/page.tsx: live dashboard UI
+- prisma/schema.prisma: multi-tenant data model
 
 ## Production notes
 

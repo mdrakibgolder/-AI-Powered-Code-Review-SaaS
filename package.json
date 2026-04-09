@@ -9,10 +9,15 @@
     "lint": "next lint",
     "prisma:generate": "prisma generate",
     "prisma:migrate": "prisma migrate dev",
-    "worker": "tsx scripts/worker.ts"
+    "worker": "tsx scripts/worker.ts",
+    "seed": "tsx scripts/seed.ts",
+    "docker:up": "docker compose up --build",
+    "docker:down": "docker compose down",
+    "docker:logs": "docker compose logs -f app worker"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.39.0",
+    "@next-auth/prisma-adapter": "^1.0.7",
     "@octokit/rest": "^22.0.0",
     "@prisma/client": "^6.5.0",
     "@radix-ui/react-slot": "^1.1.2",
